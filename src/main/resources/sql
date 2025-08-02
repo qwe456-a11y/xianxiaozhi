@@ -1,0 +1,59 @@
+-- auto-generated definition
+create table appointment
+(
+    id          bigint auto_increment
+        primary key,
+    username    varchar(50) not null,
+    id_card     varchar(18) not null,
+    department  varchar(50) not null,
+    date        varchar(10) not null,
+    time        varchar(10) not null,
+    doctor_name varchar(50) null
+);
+
+-- auto-generated definition
+create table chat_message
+(
+    id           bigint unsigned auto_increment comment '主键'
+        primary key,
+    session_uuid varchar(64)                         not null comment '所属会话UUID',
+    is_user      tinyint(1)                          not null comment '是否用户发送：1是用户，0是AI',
+    content      text                                not null comment '消息内容',
+    create_time  timestamp default CURRENT_TIMESTAMP not null comment '发送时间'
+);
+
+create index session_uuid
+    on chat_message (session_uuid);
+
+-- auto-generated definition
+create table chat_session
+(
+    id           bigint unsigned auto_increment comment '主键'
+        primary key,
+    user_id      bigint unsigned                        not null comment '用户ID',
+    session_uuid varchar(64)                            not null comment '会话唯一标识 UUID',
+    title        varchar(100) default ''                null comment '会话标题，默认用首条问题简要生成',
+    agent_type   varchar(20)  default 'user'            null comment 'agent 类型: user/gov/等',
+    create_time  timestamp    default CURRENT_TIMESTAMP not null comment '会话开始时间',
+    update_time  timestamp    default CURRENT_TIMESTAMP not null on update CURRENT_TIMESTAMP comment '最后更新时间',
+    constraint session_uuid
+        unique (session_uuid)
+);
+
+-- auto-generated definition
+create table tb_user
+(
+    id          bigint unsigned auto_increment comment '主键'
+        primary key,
+    phone       varchar(11)                            not null comment '手机号码',
+    password    varchar(128) default ''                null comment '密码，加密存储',
+    nick_name   varchar(32)  default ''                null comment '昵称，默认是用户id',
+    icon        varchar(255) default ''                null comment '人物头像',
+    create_time timestamp    default CURRENT_TIMESTAMP not null comment '创建时间',
+    update_time timestamp    default CURRENT_TIMESTAMP not null on update CURRENT_TIMESTAMP comment '更新时间',
+    constraint uniqe_key_phone
+        unique (phone)
+)
+    collate = utf8mb4_general_ci
+    row_format = COMPACT;
+
